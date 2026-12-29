@@ -1,74 +1,66 @@
-# HERMES — Wireless Biometric Data Transmission
+# HERMES — Wearable Biometric Data Transmission System
 
-A wireless embedded-systems project exploring the acquisition and transmission of basic biometric and environmental measurements.
+HERMES is a wearable sensing and wireless-transmission project completed for **EGRE 541 — Medical Devices**. Originally submitted as **HW 4: Martian**, it is the same project under its portfolio name, HERMES.
 
-> **Project scope:** HERMES brings together sensor interfacing, microcontroller-based data acquisition, and wireless communication. This repository is intended to document the system architecture, hardware, firmware, antenna integration, and testing as the project materials are organized.
+The system was designed to acquire pulse-oximetry/heart-rate data and environmental temperature/humidity data, format sensor readings with an Arduino Leonardo, and prepare them for transmission through an nRF24L01+ radio and a custom 2.4 GHz microstrip patch antenna.
 
-## Project overview
-
-HERMES is based on an Arduino Leonardo and combines:
-
-- **MAX30102** — optical pulse-oximetry / heart-rate sensor module
-- **DHT22** — temperature and relative-humidity sensor
-- **nRF24L01+** — 2.4 GHz wireless transceiver
-- **Custom 2.4 GHz patch antenna** — antenna element used in the wireless link
-
-The project focuses on embedded acquisition and wireless transfer of sensor data. It is an engineering prototype, not a medical device; measurements and transmission performance should not be interpreted as clinically validated.
+> **Validation boundary:** The course report states that sensor acquisition, microcontroller data formatting, and antenna performance were validated, but full wireless transmission to the base-station receiver was not tested during that phase. This repository preserves that distinction.
 
 ## System architecture
 
-At a high level, the system is organized into three stages:
+```text
+MAX30102 ─┐
+          ├──> Arduino Leonardo ──> nRF24L01+ ──> Custom 2.4 GHz patch antenna
+DHT22 ────┘
+```
 
-1. **Sensing:** The MAX30102 and DHT22 provide biometric and environmental measurements.
-2. **Embedded processing:** The Arduino Leonardo interfaces with the sensor modules and prepares data for transmission.
-3. **Wireless communication:** The nRF24L01+ provides the 2.4 GHz radio link, with the custom patch antenna integrated into the RF path.
-
-Detailed pin assignments, packet format, firmware behavior, and link-test results will be documented here once the corresponding source materials are added and verified.
+- **MAX30102:** pulse-oximetry and heart-rate sensing.
+- **DHT22:** environmental temperature and humidity sensing.
+- **Arduino Leonardo:** sensor acquisition and data formatting.
+- **nRF24L01+:** 2.4 GHz radio transceiver.
+- **Custom patch antenna:** designed and evaluated as the radio antenna.
+- **Power:** the reported portable configuration used a 9 V battery for the Arduino.
 
 ## Hardware
 
 | Component | Role |
 |---|---|
-| Arduino Leonardo | Microcontroller platform |
-| MAX30102 | Optical pulse-oximetry / heart-rate sensing |
-| DHT22 | Temperature and humidity sensing |
-| nRF24L01+ | 2.4 GHz wireless transceiver |
-| Custom 2.4 GHz patch antenna | RF antenna |
+| Arduino Leonardo | Main microcontroller |
+| MAX30102 | Pulse-oximetry and heart-rate sensor |
+| DHT22 | Temperature and humidity sensor |
+| nRF24L01+ | 2.4 GHz radio transceiver |
+| Custom microstrip patch antenna | Wireless antenna |
+| FR4 substrate and copper tape | Antenna fabrication materials |
+| 9 V battery and holder | Portable power for the Arduino |
 
-## Repository organization
+## Antenna design and evaluation
 
-The repository will be expanded as the original project files are collected and checked.
+The project included the design, simulation, fabrication, and measurement of a rectangular 2.4 GHz microstrip patch antenna.
 
-```text
-HERMES-Wireless-Biometric-Transmission/
-├── README.md
-├── docs/
-│   ├── system-overview.md
-│   ├── hardware.md
-│   └── testing-and-results.md
-├── firmware/
-│   └── README.md
-├── hardware/
-│   └── README.md
-└── assets/
-    └── README.md
-```
+- **Substrate:** FR4
+- **Substrate thickness:** 1.5 mm
+- **Relative permittivity:** 4.4
+- **Simulation:** Ansys HFSS, with a reported 1–4 GHz sweep
+- **Fabrication:** copper tape on single-sided FR4; the feed was soldered to connect the patch to a copper ground plate
+- **Measurement:** S11 frequency sweep using a Keysight FieldFox Microwave Analyzer
 
-## Engineering considerations
+The report describes the measured antenna response as resonating at 2.4 GHz with S11 below −10 dB, and notes broad agreement between simulation and measurement. Raw measurement files and the complete dimension set have not yet been added, so this summary is not a replacement for those records.
 
-- Sensor readings depend on sensor configuration, placement, and operating conditions.
-- Wireless performance depends on the radio configuration, antenna implementation, orientation, and surrounding environment.
-- The MAX30102 output is not equivalent to a clinically validated SpO₂ or heart-rate measurement.
-- Any performance claims should be tied to documented test conditions and measured results.
+## Integration and validation
 
-## Relationship to ORION
+The report describes sensor readings acquired from the MAX30102 and DHT22, data formatting by the Arduino Leonardo, antenna evaluation with the FieldFox, and connection of the antenna to the nRF24L01+ through a coaxial connection. The portable configuration used a 9 V battery for the Arduino.
 
-HERMES is the wireless biometric transmission system. ORION is the separate antenna and RF engineering portfolio. The custom 2.4 GHz patch antenna is relevant to HERMES' wireless link, while the broader antenna design and RF studies are documented in ORION.
+The complete wireless link to the base-station receiver was **not tested during the reported phase**. The repository will only claim successful end-to-end transmission if supporting receiver-side test evidence is added.
 
-## Project status
+## Repository contents
 
-This repository currently establishes the project overview and documentation structure. Firmware, schematics, antenna files, photographs, and measured results should be added from the original project materials rather than reconstructed or assumed.
+- `docs/source-material-inventory.md` — available source artifacts and provenance.
+- `docs/system-overview.md` — system architecture and integration notes.
+- `docs/antenna-design-and-testing.md` — antenna design, fabrication, and measurement summary.
+- `firmware/README.md` — firmware status and recovery notes.
 
----
+## Source materials and next steps
 
-**HERMES** · Embedded Systems · Sensor Integration · Wireless Communication · RF Engineering
+Current documentation is based on the original **EGRE 541 HW 4** report and presentation. The original sketch, `EGRE_541_HW_4_Martian.ino`, is awaiting re-upload before firmware documentation can be completed. MATLAB scripts, HFSS project files, raw FieldFox exports, and additional receiver-side evidence remain to be added or verified.
+
+No replacement firmware has been generated, and no missing hardware dimensions or test results have been inferred.
