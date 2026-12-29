@@ -2,7 +2,7 @@
 
 HERMES is a wearable sensing and wireless-transmission project completed for **EGRE 541 — Medical Devices**. Originally submitted as **HW 4: Martian**, it is the same project under its portfolio name, HERMES.
 
-The system was designed to acquire pulse-oximetry/heart-rate data and environmental temperature/humidity data, format sensor readings with an Arduino Leonardo, and prepare them for transmission through an nRF24L01+ radio and a custom 2.4 GHz microstrip patch antenna.
+The system combined pulse-oximetry/heart-rate sensing and environmental temperature/humidity sensing with an Arduino Leonardo, an nRF24L01+ radio, and a custom 2.4 GHz microstrip patch antenna. The course report documents sensor acquisition, data formatting, and antenna evaluation; the receiver-side end-to-end test status is treated separately below.
 
 > **Validation boundary:** The course report states that sensor acquisition, microcontroller data formatting, and antenna performance were validated, but full wireless transmission to the base-station receiver was not tested during that phase. This repository preserves that distinction.
 
@@ -48,7 +48,7 @@ The report describes the measured antenna response as resonating at 2.4 GHz with
 
 ## Integration and validation
 
-The report describes sensor readings acquired from the MAX30102 and DHT22, data formatting by the Arduino Leonardo, antenna evaluation with the FieldFox, and connection of the antenna to the nRF24L01+ through a coaxial connection. The portable configuration used a 9 V battery for the Arduino.
+The report describes sensor readings acquired from the MAX30102 and DHT22, data formatting by the Arduino Leonardo, antenna evaluation with the FieldFox, and connection of the antenna to the nRF24L01+ through a coaxial connection. The portable configuration used a 9 V battery for the Arduino. A later resume summary describes the system as demonstrating battery-powered data transmission, but the course report explicitly says receiver-side transmission was not tested in that phase. Until the original sketch and receiver-side test evidence are available, this repository uses the more conservative report-backed validation statement.
 
 The complete wireless link to the base-station receiver was **not tested during the reported phase**. The repository will only claim successful end-to-end transmission if supporting receiver-side test evidence is added.
 
