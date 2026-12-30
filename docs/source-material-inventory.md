@@ -28,21 +28,25 @@ This inventory records the primary course materials currently available for HERM
 
 The report describes sensor acquisition, microcontroller data formatting, and antenna performance as validated. It explicitly states that full wireless transmission to the base-station receiver was **not tested during that phase**. The project documentation must therefore not claim that end-to-end receiver communication was demonstrated unless additional test evidence is later provided.
 
-## Artifacts still to recover or verify
+## Source-material coverage and known gaps
 
 | Artifact | Status |
 |---|---|
-| Receiver-side implementation and end-to-end radio test evidence | Not present in the available report, presentation, or uploaded sketch |
+| Receiver-side implementation and end-to-end radio test evidence | Not present in the supplied source set; no end-to-end claim is made |
 | Receiver-side implementation and test evidence | Not present in the currently available report/presentation |
-| MATLAB antenna calculation scripts | Not yet located |
-| Ansys HFSS project files and raw exports | Not yet located |
-| Fabrication layout and complete dimension set | Not yet located |
-| Raw Keysight FieldFox measurement exports | Not yet located |
-| Additional build photographs | Not yet inventoried |
+| MATLAB antenna calculation scripts | Not included in the supplied source set |
+| Ansys HFSS project files and raw exports | Not included in the supplied source set |
+| Fabrication layout and complete dimension set | Not included in the supplied source set |
+| Raw Keysight FieldFox measurement exports | Not included in the supplied source set |
+| Additional build photographs | Not included in the supplied source set |
 
 ## Firmware inspection notes
 
 Two firmware snapshots are now preserved. `EGRE_541_HW_4_Martian.ino` uses Serial at 9600 baud and configures DHT22 on pin 2, while `martian.ino` uses Serial at 115200 baud, initializes DHT22 on pin 6, and prints humidity/temperature. Both leave pulse-oximetry code commented out; only the first contains commented nRF24L01+ code. The second sketch's DHT pin matches the report's pin 6. See [firmware notes](../firmware/README.md).
+
+## Archive status
+
+The available HERMES source materials have been inventoried and documented. The repository is considered complete as a portfolio documentation archive based on the materials supplied. The missing artifacts listed above are recorded limitations, not outstanding requests to recreate or infer data.
 
 ## Provenance rules
 
