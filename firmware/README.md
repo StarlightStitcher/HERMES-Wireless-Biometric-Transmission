@@ -58,3 +58,8 @@ Its MAX30105/heart-rate/SpO2 code is commented out, including the pulse-sensor i
 The second sketch's DHT pin matches the pin listed in the course report, unlike the first sketch. This is useful evidence, but it does not alone establish which sketch or wiring was used in the final physical build.
 
 Neither uploaded sketch currently implements the complete sensor-plus-radio system. Preserve both as source snapshots; do not merge them or infer a final firmware version without additional project evidence.
+
+
+## Archive status
+
+Both supplied firmware snapshots have been preserved and documented. No additional firmware source is available in the supplied project materials. The firmware documentation is complete for this archive; no missing radio or sensor functionality is inferred or reconstructed.
