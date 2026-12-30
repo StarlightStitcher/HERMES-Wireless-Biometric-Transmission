@@ -18,6 +18,10 @@ DHT22 ────┘
 - **nRF24L01+:** 2.4 GHz transceiver.
 - **Custom patch antenna:** 2.4 GHz rectangular microstrip antenna connected to the radio through a coaxial connection in the reported portable configuration.
 
+## Firmware snapshot findings
+
+The recovered sketch has active DHT22 temperature/humidity reads on `DHTPIN 2` and serial output at 9600 baud. The MAX30105 acquisition and nRF24L01+ radio setup/transmit sections are commented out. The course report lists DHT22 DATA on digital pin 6, so the discrepancy must be resolved before using the wiring table as a build guide. See [firmware notes](../firmware/README.md).
+
 ## Reported wiring
 
 The course report records the following connections:
@@ -51,4 +55,4 @@ The report states that sensor acquisition, microcontroller data formatting, and 
 
 ## Engineering status
 
-The original Arduino sketch is awaiting re-upload. The exact packet structure, firmware libraries, sensor sampling configuration, receiver implementation, and receiver-side test results are not documented here until the original artifacts are available.
+The original Arduino sketch has been recovered and is preserved in the repository. Its active code does not implement MAX30102 acquisition or nRF24L01+ transmission because those sections are commented out. The receiver implementation and receiver-side test results remain unavailable.
