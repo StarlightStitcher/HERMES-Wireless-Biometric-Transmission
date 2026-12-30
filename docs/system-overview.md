@@ -20,7 +20,7 @@ DHT22 ────┘
 
 ## Firmware snapshot findings
 
-The recovered sketch has active DHT22 temperature/humidity reads on `DHTPIN 2` and serial output at 9600 baud. The MAX30105 acquisition and nRF24L01+ radio setup/transmit sections are commented out. The course report lists DHT22 DATA on digital pin 6, so the discrepancy must be resolved before using the wiring table as a build guide. See [firmware notes](../firmware/README.md).
+Two firmware snapshots are preserved. `EGRE_541_HW_4_Martian.ino` configures DHT22 on pin 2 at 9600 baud; `martian.ino` configures DHT22 on pin 6 at 115200 baud and actively reads/prints humidity and temperature. The latter pin matches the course report. Both have pulse-oximetry logic commented out; the former also has radio code commented out. Neither implements the full wireless system. See [firmware notes](../firmware/README.md).
 
 ## Reported wiring
 
