@@ -61,6 +61,6 @@ The complete wireless link to the base-station receiver was **not tested during 
 
 ## Source materials and next steps
 
-Current documentation is based on the original **EGRE 541 HW 4** report and presentation. The original sketch, `EGRE_541_HW_4_Martian.ino`, has now been recovered and preserved under `firmware/`. Inspection shows that its active code reads DHT22 temperature/humidity and prints serial status; MAX30102 acquisition and nRF24L01+ transmission are present only as commented-out code. The course report also lists a different DHT22 data pin than the sketch configures. MATLAB scripts, HFSS project files, raw FieldFox exports, and receiver-side evidence remain to be added or verified.
+Current documentation is based on the original **EGRE 541 HW 4** report and presentation. The original sketch, `EGRE_541_HW_4_Martian.ino`, has now been recovered and preserved under `firmware/`. A second sketch, `martian.ino`, has also been recovered. The two snapshots differ in DHT library, data pin, and serial baud rate; `martian.ino` uses the report-listed pin 6 and actively prints DHT22 readings. Both leave pulse-oximetry code commented out, and neither provides an active nRF24L01+ transmission implementation. MATLAB scripts, HFSS project files, raw FieldFox exports, and receiver-side evidence remain to be added or verified.
 
 No replacement firmware has been generated, and no missing hardware dimensions or test results have been inferred.
