@@ -59,8 +59,8 @@ The complete wireless link to the base-station receiver was **not tested during 
 - `docs/antenna-design-and-testing.md` — antenna design, fabrication, and measurement summary.
 - `firmware/README.md` — firmware status and recovery notes.
 
-## Source materials and next steps
+## Source materials and project status
 
-Current documentation is based on the original **EGRE 541 HW 4** report and presentation. The original sketch, `EGRE_541_HW_4_Martian.ino`, has now been recovered and preserved under `firmware/`. A second sketch, `martian.ino`, has also been recovered. The two snapshots differ in DHT library, data pin, and serial baud rate; `martian.ino` uses the report-listed pin 6 and actively prints DHT22 readings. Both leave pulse-oximetry code commented out, and neither provides an active nRF24L01+ transmission implementation. MATLAB scripts, HFSS project files, raw FieldFox exports, and receiver-side evidence remain to be added or verified.
+Current documentation is based on the original **EGRE 541 HW 4** report and presentation. The original sketch, `EGRE_541_HW_4_Martian.ino`, has now been recovered and preserved under `firmware/`. A second sketch, `martian.ino`, has also been recovered. The two snapshots differ in DHT library, data pin, and serial baud rate; `martian.ino` uses the report-listed pin 6 and actively prints DHT22 readings. Both leave pulse-oximetry code commented out, and neither provides an active nRF24L01+ transmission implementation. The available source set for this portfolio archive is complete. Additional MATLAB/HFSS source files, raw FieldFox exports, or receiver-side evidence were not available in the supplied materials and are not required for this documentation pass.
 
 No replacement firmware has been generated, and no missing hardware dimensions or test results have been inferred.
