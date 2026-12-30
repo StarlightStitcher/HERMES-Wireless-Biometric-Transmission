@@ -1,4 +1,10 @@
+ <div align="center">
+
+![HERMES project banner](assets/hermes-banner.png)
+
 # HERMES — Wearable Biometric Data Transmission System
+
+</div>
 
 HERMES is a wearable sensing and wireless-transmission project completed for **EGRE 541 — Medical Devices**. Originally submitted as **HW 4: Martian**, it is the same project under its portfolio name, HERMES.
 
@@ -54,6 +60,7 @@ The complete wireless link to the base-station receiver was **not tested during 
 
 ## Repository contents
 
+- `assets/hermes-banner.png` — project banner.
 - `docs/source-material-inventory.md` — available source artifacts and provenance.
 - `docs/system-overview.md` — system architecture and integration notes.
 - `docs/antenna-design-and-testing.md` — antenna design, fabrication, and measurement summary.
