@@ -8,7 +8,7 @@ This inventory records the primary course materials currently available for HERM
 |---|---|---|
 | `EGRE 541 HW 4.pdf` | Available | Original project report; primary source for system description, wiring, antenna fabrication, measurement approach, and reported limitations. |
 | `EGRE 541 HW 4 Presentation.pptx` | Available | Project presentation; supports the system-level overview, hardware list, and intended data path. |
-| `EGRE_541_HW_4_Martian.ino` | Awaiting re-upload | The original Arduino sketch was previously shared by the project author, but is not currently available in the accessible file results. Do not recreate it or present substitute code as the original. |
+| `firmware/EGRE_541_HW_4_Martian.ino` | Recovered and preserved | Original uploaded Arduino sketch, stored unchanged. See firmware notes for active/commented code and the DHT22 pin discrepancy. |
 
 ## Project details supported by the report and presentation
 
@@ -31,13 +31,17 @@ The report describes sensor acquisition, microcontroller data formatting, and an
 
 | Artifact | Status |
 |---|---|
-| Original Arduino firmware (`.ino`) | Awaiting re-upload |
+| Receiver-side implementation and end-to-end radio test evidence | Not present in the available report, presentation, or uploaded sketch |
 | Receiver-side implementation and test evidence | Not present in the currently available report/presentation |
 | MATLAB antenna calculation scripts | Not yet located |
 | Ansys HFSS project files and raw exports | Not yet located |
 | Fabrication layout and complete dimension set | Not yet located |
 | Raw Keysight FieldFox measurement exports | Not yet located |
 | Additional build photographs | Not yet inventoried |
+
+## Firmware inspection notes
+
+The recovered sketch starts Serial at 9600 baud, prints a status line, reads DHT22 temperature/humidity using `DHTPIN 2`, substitutes -1 for NaN, and delays one second. MAX30105/heart-rate acquisition and all nRF24L01+ setup/transmission code are commented out. The course report lists DHT22 DATA on Arduino digital pin 6, so this discrepancy requires confirmation. See [firmware notes](../firmware/README.md).
 
 ## Provenance rules
 
