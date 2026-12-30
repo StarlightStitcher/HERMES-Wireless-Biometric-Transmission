@@ -8,7 +8,8 @@ This inventory records the primary course materials currently available for HERM
 |---|---|---|
 | `EGRE 541 HW 4.pdf` | Available | Original project report; primary source for system description, wiring, antenna fabrication, measurement approach, and reported limitations. |
 | `EGRE 541 HW 4 Presentation.pptx` | Available | Project presentation; supports the system-level overview, hardware list, and intended data path. |
-| `firmware/EGRE_541_HW_4_Martian.ino` | Recovered and preserved | Original uploaded Arduino sketch, stored unchanged. See firmware notes for active/commented code and the DHT22 pin discrepancy. |
+| `firmware/EGRE_541_HW_4_Martian.ino` | Recovered and preserved | Uploaded sketch snapshot; DHT22 configured on pin 2, MAX30105 and radio code commented out. |
+| `firmware/martian.ino` | Recovered and preserved | Additional uploaded sketch snapshot; DHT22 configured on pin 6 and actively read; pulse-oximetry code commented out; no radio code. |
 
 ## Project details supported by the report and presentation
 
@@ -41,7 +42,7 @@ The report describes sensor acquisition, microcontroller data formatting, and an
 
 ## Firmware inspection notes
 
-The recovered sketch starts Serial at 9600 baud, prints a status line, reads DHT22 temperature/humidity using `DHTPIN 2`, substitutes -1 for NaN, and delays one second. MAX30105/heart-rate acquisition and all nRF24L01+ setup/transmission code are commented out. The course report lists DHT22 DATA on Arduino digital pin 6, so this discrepancy requires confirmation. See [firmware notes](../firmware/README.md).
+Two firmware snapshots are now preserved. `EGRE_541_HW_4_Martian.ino` uses Serial at 9600 baud and configures DHT22 on pin 2, while `martian.ino` uses Serial at 115200 baud, initializes DHT22 on pin 6, and prints humidity/temperature. Both leave pulse-oximetry code commented out; only the first contains commented nRF24L01+ code. The second sketch's DHT pin matches the report's pin 6. See [firmware notes](../firmware/README.md).
 
 ## Provenance rules
 
